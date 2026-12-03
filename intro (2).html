@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вступ до JS</title>
+</head>
+<body>
+    <h1>Вступ до JavaScript</h1>
+    <p onclick="alert('Пасхалочка')">
+        JavaScript від 2005 року є стандартом, що входить до HTML.
+        Коли мова іде про JavaScript можливі два розуміння:
+        браузерний JS, що працює на веб-сторінках, та окрема мова
+        програмування, що запускається іншою програмою Node.JS
+    </p>
+    <button onclick="alert('Привіт!')">Вітання</button>
+    <br><br>
+
+<input type="number" id="num1" placeholder="Перше число">
+<input type="number" id="num2" placeholder="Друге число">
+
+<button onclick="calculate()">Обчислити</button>
+
+<p id="result"></p>
+
+<script>
+    function calculate() {
+        let a = Number(document.getElementById("num1").value);
+        let b = Number(document.getElementById("num2").value);
+
+        document.getElementById("result").innerText =
+            a + " + " + b + " = " + (a + b) + "\n" +
+            a + " - " + b + " = " + (a - b) + "\n" +
+            a + " * " + b + " = " + (a * b) + "\n" +
+            a + " / " + b + " = " + (a / b);
+    }
+</script>
+    <button onclick="alert('Гарного дня!')">Побажання</button>
+    <button onclick="alert('JavaScript працює!')">Перевірка JS</button>
+    <script>
+        /* Окремий блок для скриптів */
+        var x = 10;   // змінна - спосіб зберігання даних з доступом
+                      // за іменем (х - ім'я змінної)  
+        x = 20;       // Змінили значення, що зберігається в х
+                      // від цього моменту х=20
+                      // оператор "=" називається присвоюванням
+                      // (руйнівним присвоюванням)
+        let y = "Hello";  // змінні можуть зберігати дані різного типу
+        // числа (цілі та дробові)
+        // рядки (string) - блоки тексту, вміщені до одиночних ''
+        // подвійних "" або зворотних `` лапок
+        var w = 1/2;
+        w = 1.5;  // у дробових числах - тільки "."      
+        // ім'я змінної має починатись з літери, далі містити
+        // літери, цифри, знак "_".
+        // нормально: x, x2, square_root, totalPrice
+        // неправильно: 2x, square-root, total price, 
+        x = prompt("Введіть перше число");                      
+        y = prompt("Введіть друге число");
+        // при роботі з даними важливо розуміти їх тип, 
+        // оскільки однакові операції з різними даними
+        // мають різні результати:
+        // 5 + 6 = 11,  "5" + "6" = "56" (конкатенація -
+        //  поєднання рядків)
+        alert(`${x} + ${y} = ${Number(x)+Number(y)}, ${x} - ${y} = ${Number(x)-Number(y)}`);  
+        // інтерполяція рядків - 
+        // формування рядків, включаючи до них 
+        // значення змінних: такі рядки беруться в 
+        // зворотні лапки `` (на кнопці ₴ в англ. розкладці)
+        // а змінні у них - в конструкції ${}        2**3 = 2^3 = 8             
+    </script>
+</body>
+</html>
