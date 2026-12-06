@@ -4,6 +4,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Arrays</title>
+
+    <style>
+        table {
+            border-collapse: collapse;
+        }
+
+        th, td {
+            border: 1px solid black;
+            padding: 10px;
+        }
+    </style>
 </head>
 <body>
     <h1>множинні дані.Масиви. Об'єкти</h1>
@@ -18,7 +29,9 @@
          блоку. Наприклад, назву справи, її важливість,
          час, на який вона запланована тощо.
     </p>
+
     <div id="taskDiv"></div>
+
     <script>
         var obj = { //  об'єкт поміщується в фігурні душки
         // в середені яких задаються пари ключ-значення
@@ -50,11 +63,44 @@
             { name: "Приготувати вечерю", importance: "висока", 
                 timeStart: "20:00", timeFinish: "21:00", duration: 60 },
         ];
- //доступ до елементів масиву здійснюється за індекс
-         taskDiv.innerHTML =
-          tasks[0].name +  "  " + tasks[0].importance + "<br>" +
-            tasks[1].name + "  " + tasks[1].importance + "<br>" +
-            tasks[2].name + "  " + tasks[2].importance + "<br>";
+
+        // доступ до елементів масиву здійснюється за індекс
+
+        taskDiv.innerHTML = `
+            <table>
+                <tr>
+                    <th>Назва справи</th>
+                    <th>Важливість</th>
+                    <th>Час початку</th>
+                    <th>Час завершення</th>
+                    <th>Тривалість</th>
+                </tr>
+
+                <tr>
+                    <td>${tasks[0].name}</td>
+                    <td>${tasks[0].importance}</td>
+                    <td>${tasks[0].timeStart}</td>
+                    <td>${tasks[0].timeFinish}</td>
+                    <td>${tasks[0].duration} хв</td>
+                </tr>
+
+                <tr>
+                    <td>${tasks[1].name}</td>
+                    <td>${tasks[1].importance}</td>
+                    <td>${tasks[1].timeStart}</td>
+                    <td>${tasks[1].timeFinish}</td>
+                    <td>${tasks[1].duration} хв</td>
+                </tr>
+
+                <tr>
+                    <td>${tasks[2].name}</td>
+                    <td>${tasks[2].importance}</td>
+                    <td>${tasks[2].timeStart}</td>
+                    <td>${tasks[2].timeFinish}</td>
+                    <td>${tasks[2].duration} хв</td>
+                </tr>
+            </table>
+        `;
 
     </script>
 </body>
