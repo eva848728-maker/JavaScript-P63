@@ -24,8 +24,14 @@ for(let i = 0; i < 10; i++) {
 
 function create() {
     var cnt = Number(input1.value);
-    div3.innerHTML ="";
+    div3.innerHTML = "";
+    div4.innerHTML = "";
+
     for(let i = 0; i < cnt; i++) {
-    div3.innerHTML += "🍎" ; // "\uf8ff";
-}
+        div3.innerHTML += "🍎";
+    }
+
+    for(let i = 1; i <= 10; i++) {
+        div4.innerHTML += cnt + " x " + i + " = " + (cnt * i) + "<br>";
+    }
 }
