@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Вентилятор</title>
+</head>
+<body>
+
+    <h1>Охолодження процесора</h1>
+
+    <button onclick="cooling()">Перевірити температуру</button>
+
+    <script>
+        function cooling() {
+            const t = Number(prompt("Введіть температуру процесора"));
+
+            if (t < 50) {
+                alert("Охолодження не потрібне.");
+            }
+            else if (t < 65) {
+                alert("Тихе охолодження (мала швидкість).");
+            }
+            else if (t < 75) {
+                alert("Середнє охолодження.");
+            }
+            else if (t <= 90) {
+                alert("Інтенсивне охолодження.");
+            }
+            else {
+                alert("Вимикання від живлення!");
+            }
+        }
+    </script>
+
+</body>
+</html>
+
