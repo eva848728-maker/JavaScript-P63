@@ -6,32 +6,76 @@
     <title>Events</title>
 </head>
 <body>
-   <h1>події</h1>
-   <p>
-    події (у програмуванні) - це повідомлення про певні зміни, 
-    що відбува.ться протягом роботи програми. події поділяються 
-    за багатьма ознаками і становлять великий набір.
-    наприклад: події UI  - натиснення кнопок миші, клавіш 
-    клавіатури,  рух миші тощо - те, що походить від користувача (людини).
-    Події життєвого циклу- проходить тоді, коли
-    програма проходить певні етапи: запуск, прорисовка,
-    готовність до прийому UI подій, завершення тощо.
+    <h1>Події</h1>
+    <p>
+        Події (у програмуванні) - це повідомлення про певні зміни,
+        що відбуваються протягом роботи програми. Події поділяються
+        за багатьма ознаками і становлять великий набір. 
+        Наприклад, події UI - натиснення кнопок миші, клавіш 
+        клавіатури, рух миші тощо - те, що походить від користувача
+        (людини). Події життєвого циклу - проходять тоді, коли
+        програма проходить певні етапи: запуск, прорисовка, 
+        готовність до прийому UI подій, завершення тощо.  
+    </p>
+    <p>
+        Обробники (слухачі, listeners) подій - скрипти, що 
+        запускаються при надходженні події. Для того щоб стати
+        обробником, скрипт має "підписатись" на подію. Є декілька
+        способів підписатись на подію:
+    </p>
+    <ul>
+        <li>за допомогою атрибута тега: 
+            &lt;button onclick="..."
+        </li>
+        <li>за допомогою властивості елемента: 
+            elem.onclick="..."
+        </li>
+        <li>за допомогою запуску підписки: 
+            elem.addEventListener('click', '...')
+        </li>
+    </ul>
+    <div 
+        style="width:100px;height:100px;border:1px solid black"
+        onclick="alert('Click detected')">Не тикай у мене</div>
+    <div 
+        style="width:100px;height:100px;border:1px solid black"
+        id="block2">Не наводься на мене</div>
+    <div 
+        style="width:100px;height:100px;border:1px solid black"
+        id="block3">Не наводься на мене</div>    
+        <div 
+        style="width:900px;height:500px;border:1px solid black">
+      <div 
+        style="margin:100px 0 0 100px;width:50px;height:50px;border-radius:50%;background-color:blue"
+        id="block4"></div>  
+      </div>
+    <script>
+      let interval = 2000;
 
-   </p>
-   <p>
-    обробники (слухачі) подій - скрипти , що 
-    запускаються при надходженні події. Для того щоб стати обробником,
-    скрипт має "підписатись " на подію.Є декілька
-     способів підписатися на подію:
-   </p>
-   <ul>
-         <li>за допомогою атрибута тега &lt;button onclick="..."</li>
-         <li>за допомогою властивості елемента: elem.onclick="..."</li>
-         <li>за допомогою запуску підписки: 
-            elem.addEventListener(' click', '...')
-         </li>
-   </ul>
-   <div style="width:100px;height:100px;border:1px solid black" 
-        onclick="alert('Click detected' )"> не тикай у мене </div>
+      block4.onclick = function() {
+            alert("+1");
+            interval-= 100;
+      };
+
+   
+         function move() {
+            let x = Math.round( Math.random() * 850 );
+            let y = Math.round( Math.random() * 450 );
+            block4.style.margin = `${y}px 0 0 ${x}px`;
+            setTimeout(move, interval);
+         }
+
+        move();
+      
+        block2.onmouseenter = function() {
+            alert("On Mouse Enter detected");
+        }
+        block3.addEventListener('mouseenter',function() {
+            block3.style['background'] = "url('aa.jpg') no-repeat center/cover";
+        });
+        block3.onmouseleave = function() {
+            block3.style['background'] = "none";
+        }
+    </script>    
 </body>
 </html>
