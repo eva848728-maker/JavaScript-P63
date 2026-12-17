@@ -43,6 +43,7 @@
     <div 
         style="width:100px;height:100px;border:1px solid black"
         id="block3">Не наводься на мене</div>    
+        <p id="hitsLeft">Залишилось влучень до перемоги: 20</p>
         <div 
         style="width:900px;height:500px;border:1px solid black">
       <div 
@@ -51,11 +52,19 @@
       </div>
     <script>
       let interval = 2000;
+    block4.onclick = function() {
+    alert("+1");
+    interval -= 100;
 
-      block4.onclick = function() {
-            alert("+1");
-            interval-= 100;
-      };
+    if (interval <= 0) {
+        alert("Ви виграли");
+        interval = 2000;
+    }
+
+    let hits = interval / 100;
+    hitsLeft.innerText = "Залишилось влучень до перемоги: " + hits;
+    hitsLeft.style.fontSize = (20 + (20 - hits) * 2) + "px";
+    };
 
    
          function move() {
