@@ -1,8 +1,24 @@
 управління часом запуску дій ( функцій)
 
 у JavaScript  є дві основні функції для відкладенного запуску:
-- setTimeout(func, ms)
-- setInterval(func, ms)
+- setTimeout(func, ms) - одноразовий запуск 
+- setInterval(func, ms) - періодичний запуск 
 func - дія, що буде виконана (в основному функція)
 ms - кількість мілісекунд, через які дія буде запущенна
 (1 мс = 0.001с, 1 с = 1000мс)
+
+function sayHello() { alert("hello") }
+setTimeout(sayHello, 1000);
+1.2.3...999.-> запуск sayHello
+
+setInterval(sayHello, 1000);
+1.2.3...999.-> запуск sayHello .1.2...999.-> запуск sayHello .1.2...
+
+clearInterval(timer) - зупинка періодичного процесу
+
+function move() {                    |     setInterval(move, 20);
+    ....                             |   
+    setTimeout(move, 20);            |         [....]          
+}                                    |        <----20ms---->[....]
+ [....]<----20ms---->[....]                     <----20ms---->[....]
+ 
