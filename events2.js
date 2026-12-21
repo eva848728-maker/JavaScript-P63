@@ -10,71 +10,110 @@
 елемента.Тому 
 а) скрипти розміщують у самому кінці, перед закриттям </body>
 б) звернення до елементів починають тоді, коли подається 
-подія життєвого циклу про готовність всього документу */   
+подія життєвого циклу про готовність всього документу */
+
+let attempts = 0;
+let hits = 0;
+let misses = 0;
 
 document.addEventListener('DOMContentLoaded', function() {
     /*в обробнику даної події доступні всі елементи сторінки,
     незалежно від порядку їх оголошення. */
     moveGates();
 });
+
 let gatesLeft = 450;
 let gatesVelocity = 2;
 
 function moveGates () {
     gatesLeft += gatesVelocity;
+
     if( gatesLeft >= 890 || gatesLeft <=10 ){
         gatesVelocity  = -gatesVelocity;
     }
+
     // прямий доступ до елементів по id вважається ненадійними 
     // рекомендується здійснювати пошук та перевірку 
     const gate = document.getElementById('gates');
+
     if(!gate){
-    alert("id='gates' not found");
-    return;
-}
+        alert("id='gates' not found");
+        return;
+    }
+
     gate.style['margin-left'] = gatesLeft + 'px';
     setTimeout(moveGates, 20);
 }
 
-document.addEventListener('keydown', function (e){  
-    if(ballTop==400) {
-    if(e.keyCode == 32) { // натиснемо пробіл 
+document.addEventListener('keydown', function (e) {
+
+    if (e.keyCode == 32 && ballTop == 400) {
         ballVelocity = 2;
-      moveBall(); 
-    }
-          
-    
-    }
-    else if(e.keyCode == 13) { // натиснемо Enter
-        ballVelocity = 4;
+        attempts++;
         moveBall();
     }
-      //console.log(e);
+
+    else if (e.keyCode == 13) {
+
+        if (ballTop == 400) {
+            ballVelocity = 4;
+            attempts++;
+            moveBall();
+        }
+        else {
+            ballVelocity *= 2;
+        }
+    }
+
+    else if (e.keyCode == 16 && ballTop == 400) {
+        ballVelocity = 6;
+        attempts++;
+        moveBall();
+    }
+
 });
 
 let ballTop = 400;
 let ballVelocity = 2;
 
 function moveBall(){
-ballTop -= ballVelocity;
-   if( ballTop < 0) {// Висота контакту з воротами
-if(gatesLeft < 500 && gatesLeft > 400){
-    alert("GOOOL");
-}
-else {
-    alert("LOOOSE")
-}
 
-ballTop = 400;
-ball.style['margin-top'] = ballTop + 'px';
-   }
-   else {
-    const ball= document.getElementById('ball');
-    if(!ball){
-    alert("id='ball' not found");
-    return;
+    ballTop -= ballVelocity;
+
+    if( ballTop < 0) { // Висота контакту з воротами
+
+        if(gatesLeft < 500 && gatesLeft > 400){
+            alert("GOOOL");
+            hits++;
+        }
+        else {
+            alert("LOOOSE");
+            misses++;
+        }
+
+        document.getElementById('stats').innerText =
+            "Спроби: " + attempts +
+            " | Влучання: " + hits +
+            " | Промахи: " + misses;
+
+        ballTop = 400;
+
+        const ball = document.getElementById('ball');
+        ball.style['margin-top'] = ballTop + 'px';
+
     }
-    ball.style['margin-top'] = ballTop + 'px';
-    setTimeout(moveBall, 20);
-   }
+
+    else {
+
+        const ball = document.getElementById('ball');
+
+        if(!ball){
+            alert("id='ball' not found");
+            return;
+        }
+
+        ball.style['margin-top'] = ballTop + 'px';
+
+        setTimeout(moveBall, 20);
+    }
 }
