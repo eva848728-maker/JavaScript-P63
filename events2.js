@@ -42,6 +42,8 @@ function moveGates () {
     }
 
     gate.style['margin-left'] = gatesLeft + 'px';
+    gate.style['margin-top'] = Math.sqrt(Math.abs(gatesLeft - 400)) * 5  + 10 + 'px';
+    gate.innerText = `${gate.offsetLeft}; ${gate.offsetTop}`;
     setTimeout(moveGates, 20);
 }
 
