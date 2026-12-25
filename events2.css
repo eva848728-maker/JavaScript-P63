@@ -22,3 +22,9 @@
     margin-top: 400px;
     margin-left: 480px;
 }
+#gatesMetrics {
+    border: 1px solid gray;
+    background-color: snow;
+    padding: 10px;
+    width: 250px;
+}

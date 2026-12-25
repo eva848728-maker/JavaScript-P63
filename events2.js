@@ -43,6 +43,19 @@ function moveGates () {
 
     gate.style['margin-left'] = gatesLeft + 'px';
     gate.style['margin-top'] = Math.sqrt(Math.abs(gatesLeft - 400)) * 5  + 10 + 'px';
+    document.getElementById('gatesMetrics').innerText =
+    'clientWidth = ' + gate.clientWidth +
+    '\nclientHeight = ' + gate.clientHeight +
+    '\nclientLeft = ' + gate.clientLeft +
+    '\nclientTop = ' + gate.clientTop +
+    '\noffsetWidth = ' + gate.offsetWidth +
+    '\noffsetHeight = ' + gate.offsetHeight +
+    '\noffsetLeft = ' + gate.offsetLeft +
+    '\noffsetTop = ' + gate.offsetTop +
+    '\nscrollWidth = ' + gate.scrollWidth +
+    '\nscrollHeight = ' + gate.scrollHeight +
+    '\nscrollLeft = ' + gate.scrollLeft +
+    '\nscrollTop = ' + gate.scrollTop;
     gate.innerText = `${gate.offsetLeft}; ${gate.offsetTop}`;
     setTimeout(moveGates, 20);
 }
